@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empório Zem · Mapa de Concorrentes</title>
+<style>
+  :root{
+    --navy:#193c53; --plum:#531c3f; --green:#00aa00; --green-dark:#005d00;
+    --text:#677279; --border:#e1e3e4; --bg:#f7f8f9; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);line-height:1.5;padding:24px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{border-bottom:3px solid var(--plum);padding-bottom:16px;margin-bottom:24px}
+  h1{color:var(--navy);font-size:26px;font-weight:600}
+  h1 span{color:var(--plum)}
+  .sub{font-size:14px;margin-top:4px}
+  .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .card h2{color:var(--navy);font-size:16px;font-weight:600;margin-bottom:12px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-bottom:10px}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .chartbox{position:relative;height:440px}
+  #panel .hint{font-size:13px;color:#9aa2a8;font-style:italic}
+  .ent{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .ent b{color:var(--navy);font-size:17px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:20px;color:#fff}
+  .metrics{display:flex;gap:8px;margin:12px 0}
+  .metric{flex:1;background:var(--bg);border-radius:8px;padding:8px 10px;text-align:center}
+  .metric .v{color:var(--navy);font-size:20px;font-weight:600}
+  .metric .l{font-size:11px}
+  .kwlist{list-style:none;margin-top:8px}
+  .kwlist li{font-size:13px;padding:6px 10px;background:var(--bg);border-radius:6px;margin-bottom:5px;border-left:3px solid var(--plum)}
+  .cmp{margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);font-size:13px}
+  .cmp b{color:var(--green-dark)}
+  footer{margin-top:24px;font-size:12px;color:#9aa2a8;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Empório <span>Zem</span> · Mapa de Concorrentes</h1>
+    <div class="sub">Relevância dos concorrentes nas palavras-chave testadas · DrenaFace e linha de estética</div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="legend">
+        <span><span class="dot" style="background:#00aa00"></span>Nosso site (Empório Zem)</span>
+        <span><span class="dot" style="background:#531c3f"></span>Marca rival</span>
+        <span><span class="dot" style="background:#c0803a"></span>Marketplace</span>
+      </div>
+      <div class="chartbox">
+        <canvas id="c" role="img" aria-label="Mapa de bolhas dos concorrentes da Empório Zem por relevância nas palavras-chave"></canvas>
+      </div>
+    </div>
+
+    <div class="card" id="panel">
+      <h2>Comparação de palavras-chave</h2>
+      <p class="hint" id="hint">Passe o mouse sobre uma bolha para comparar as palavras-chave e a relevância dela com as da Empório Zem.</p>
+      <div id="detail" style="display:none">
+        <div class="ent"><b id="e-nome"></b><span class="tag" id="e-tag"></span></div>
+        <div class="metrics">
+          <div class="metric"><div class="v" id="e-x"></div><div class="l">palavras em comum</div></div>
+          <div class="metric"><div class="v" id="e-y"></div><div class="l">proeminência</div></div>
+          <div class="metric"><div class="v" id="e-v"></div><div class="l">volume/mês</div></div>
+        </div>
+        <ul class="kwlist" id="e-kws"></ul>
+        <div class="cmp" id="e-cmp"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>Fonte: autocomplete do Google (proeminência) e Planejador de Palavras-chave (volume). Valores de marca têm baixa amostra, use como tendência. · Manual do Tráfego</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const COL={own:"#00aa00",rival:"#531c3f",mkt:"#c0803a"};
+const TAG={own:"Nosso site",rival:"Marca rival",mkt:"Marketplace"};
+const ENT=[{"n": "Empório Zem", "t": "own", "x": 3, "y": 71, "v": 1000, "kws": ["drenaface escova de drenagem linfática facial funciona", "drenaface escova de drenagem linfática facial escova coreana", "drena face escova de drenagem linfática facial"]}, {"n": "DreamFace", "t": "rival", "x": 2, "y": 76, "v": 50, "kws": ["dreamface – escova de drenagem linfática facial", "dreamface escova de drenagem linfática facial"]}, {"n": "Fluxia", "t": "rival", "x": 1, "y": 45, "v": 0, "kws": ["fluxia escova de drenagem linfática facial"]}, {"n": "Océane", "t": "rival", "x": 4, "y": 20, "v": 1000, "kws": ["massageador facial oceane", "gua sha oceane", "massageador facial oceane como usar", "massageador facial oceane 3d"]}, {"n": "Sallve", "t": "rival", "x": 3, "y": 20, "v": 100, "kws": ["gua sha sallve", "para que serve gua sha sallve", "gua sha sallve como usar"]}, {"n": "Philco", "t": "rival", "x": 2, "y": 7, "v": 50, "kws": ["massageador facial philco ultrasonic beauty pte02 bivolt", "massageador facial philco"]}, {"n": "Mercado Livre", "t": "mkt", "x": 6, "y": 136, "v": 50, "kws": ["escova de drenagem linfática facial mercado livre", "massageador para celulite mercado livre", "gua sha mercado livre", "massageador facial mercado livre", "massageador facial touch mercado livre", "massageador facial no mercadolivre"]}, {"n": "Amazon", "t": "mkt", "x": 3, "y": 16, "v": 0, "kws": ["massageador cellulite amazon", "gua sha amazon", "massageador facial na amazon"]}, {"n": "Shopee", "t": "mkt", "x": 8, "y": 53, "v": 0, "kws": ["massageador facial shopee", "massageador para celulite shopee", "massageador facial na shopee", "gua sha shopee", "massageador para celulite na shopee", "qual o melhor massageador facial da shopee"]}, {"n": "Shein", "t": "mkt", "x": 3, "y": 10, "v": 0, "kws": ["massageador celulite shein", "shein gua sha", "massageador facial shein"]}];
+const ZEM=ENT.find(e=>e.t==="own");
+
+function radius(v){return 9+Math.sqrt(v)/2.4;}
+const datasets=ENT.map(e=>({label:e.n,data:[{x:e.x,y:e.y,r:radius(e.v)}],
+  backgroundColor:COL[e.t]+"cc",borderColor:COL[e.t],borderWidth:e.t==="own"?3:1.5,_e:e}));
+
+const nameLabel={id:'nl',afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.font='600 12px Segoe UI, sans-serif';x.fillStyle='#193c53';x.textAlign='center';
+  ch.data.datasets.forEach((ds,i)=>{const m=ch.getDatasetMeta(i).data[0];if(!m)return;const own=ds._e&&ds._e.t==='own';const dy=own?m.options.radius+16:-(m.options.radius+6);x.fillText(ds.label,m.x,m.y+dy);});x.restore();}};
+
+function show(e){
+  document.getElementById('hint').style.display='none';
+  document.getElementById('detail').style.display='block';
+  document.getElementById('e-nome').textContent=e.n;
+  const tg=document.getElementById('e-tag');tg.textContent=TAG[e.t];tg.style.background=COL[e.t];
+  document.getElementById('e-x').textContent=e.x;
+  document.getElementById('e-y').textContent=e.y;
+  document.getElementById('e-v').textContent=e.v>0?e.v:'—';
+  const ul=document.getElementById('e-kws');ul.innerHTML='';
+  e.kws.forEach(k=>{const li=document.createElement('li');li.textContent=k;li.style.borderLeftColor=COL[e.t];ul.appendChild(li);});
+  const cmp=document.getElementById('e-cmp');
+  if(e.t==="own"){cmp.innerHTML='<b>Este é o nosso site.</b> As palavras acima são as que já associamos à marca DrenaFace.';}
+  else{
+    const dx=e.x-ZEM.x, dy=e.y-ZEM.y;
+    let rel = e.y>=ZEM.y*0.7 && Math.abs(dx)<=2 ? 'ocupa quase o mesmo território que a Empório Zem — ameaça direta.'
+            : e.t==="mkt" ? 'domina em amplitude de busca; a disputa é aparecer antes do marketplace.'
+            : 'concorrente de categoria adjacente, sobreposição parcial.';
+    cmp.innerHTML=`<b>Empório Zem:</b> aparece em ${ZEM.x} palavras, proeminência ${ZEM.y}.<br><b>${e.n} vs nós:</b> ${rel}`;
+  }
+}
+
+new Chart(document.getElementById('c'),{
+ type:'bubble',data:{datasets},plugins:[nameLabel],
+ options:{responsive:true,maintainAspectRatio:false,layout:{padding:26},
+  onHover:(ev,els)=>{if(els.length)show(datasets[els[0].datasetIndex]._e);},
+  plugins:{legend:{display:false},
+   tooltip:{callbacks:{label:c=>{const e=c.dataset._e;return `${e.x} palavras · proeminência ${e.y} · volume ${e.v||'—'}`;}}}},
+  scales:{
+   x:{min:0,max:9.5,title:{display:true,text:'em quantas palavras-chave testadas aparece →',color:'#677279'},ticks:{color:'#677279',stepSize:1},grid:{color:'#e1e3e4'}},
+   y:{min:-8,max:155,title:{display:true,text:'proeminência nas buscas (topo do autocomplete) →',color:'#677279'},ticks:{color:'#677279'},grid:{color:'#e1e3e4'}}
+  }}});
+</script>
+</body>
+</html>
